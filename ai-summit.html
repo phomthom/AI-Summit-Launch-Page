@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Summit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep: #0E1A24;
+    --bg-panel: #16283A;
+    --line: #2C4356;
+    --ink: #F2F6F5;
+    --ink-dim: #A9BAC6;
+    --amber: #E3A857;
+    --ice: #6FB8D9;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:var(--bg-deep);
+    color:var(--ink);
+    font-family:'Inter', -apple-system, sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', Georgia, serif;
+    margin:0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  a { color:inherit; }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  @media (max-width:640px){
+    .wrap{ padding:0 20px; }
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,26,36,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .nav-mark{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-size:1.1rem; font-weight:600;
+  }
+  .nav-mark svg{ width:22px; height:22px; }
+  .nav-links{ display:flex; gap:28px; font-size:0.92rem; color:var(--ink-dim); }
+  .nav-links a{ text-decoration:none; transition:color .15s; }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-cta{
+    padding:9px 18px; border:1px solid var(--amber); border-radius:2px;
+    color:var(--amber); text-decoration:none; font-size:0.88rem; font-weight:500;
+    transition: background .15s, color .15s;
+  }
+  .nav-cta:hover{ background:var(--amber); color:var(--bg-deep); }
+  @media (max-width:760px){ .nav-links{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:110px 0 90px;
+    border-bottom:1px solid var(--line);
+  }
+  .contours{
+    position:absolute; inset:0; z-index:0;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; z-index:1; }
+  .coords{
+    font-size:0.82rem; color:var(--ice);
+    display:flex; gap:18px; flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .coords span{ display:inline-flex; align-items:center; gap:8px; }
+  .coords span::before{
+    content:""; width:5px; height:5px; background:var(--ice); border-radius:50%;
+    display:inline-block;
+  }
+  h1.title{
+    font-size:clamp(3.2rem, 9vw, 6.4rem);
+    line-height:0.92;
+    max-width:11ch;
+  }
+  .hero-sub{
+    margin-top:26px;
+    max-width:46ch;
+    font-size:1.18rem;
+    color:var(--ink-dim);
+  }
+  .hero-actions{
+    margin-top:42px;
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--amber); color:var(--bg-deep);
+    padding:15px 30px; border-radius:2px; text-decoration:none;
+    font-weight:600; font-size:0.98rem;
+    transition:transform .15s;
+    display:inline-block;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .hero-note{ font-size:0.9rem; color:var(--ink-dim); }
+
+  /* ---------- Stats strip ---------- */
+  .stats{
+    border-bottom:1px solid var(--line);
+  }
+  .stats-inner{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+  }
+  .stat{
+    padding:34px 32px;
+    border-left:1px solid var(--line);
+  }
+  .stat:first-child{ border-left:none; padding-left:0; }
+  .stat-num{
+    font-family:'Fraunces', serif; font-size:2.1rem; color:var(--amber);
+  }
+  .stat-label{ color:var(--ink-dim); font-size:0.9rem; margin-top:6px; }
+  @media (max-width:700px){
+    .stats-inner{ grid-template-columns:1fr; max-width:1120px; margin:0 auto; padding:0 32px; }
+    .stat{ border-left:none; border-top:1px solid var(--line); padding:24px 0; }
+    .stat:first-child{ border-top:none; }
+  }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  .eyebrow-line{
+    display:flex; align-items:center; gap:14px;
+    color:var(--ice); font-size:0.85rem; margin-bottom:20px;
+  }
+  .eyebrow-line::before{
+    content:""; width:26px; height:1px; background:var(--ice);
+  }
+  h2.section-title{
+    font-size:clamp(2rem, 4vw, 2.7rem);
+    max-width:16ch;
+  }
+  .section-lede{
+    max-width:60ch; color:var(--ink-dim); margin-top:18px; font-size:1.05rem;
+  }
+
+  /* ---------- About grid ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:64px; margin-top:56px;
+  }
+  .about-grid p{ color:var(--ink-dim); margin:0 0 16px; }
+  .about-figures{ display:flex; flex-direction:column; gap:0; }
+  .fig{
+    padding:20px 0; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .fig:last-child{ border-bottom:1px solid var(--line); }
+  .fig-label{ color:var(--ink-dim); font-size:0.95rem; }
+  .fig-val{ font-family:'Fraunces', serif; color:var(--ink); }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; gap:36px; } }
+
+  /* ---------- Ascent / schedule ---------- */
+  .ascent{ margin-top:56px; position:relative; }
+  .ascent::before{
+    content:""; position:absolute; left:9px; top:6px; bottom:6px; width:1px;
+    background:var(--line);
+  }
+  .leg{
+    position:relative; padding:0 0 44px 46px;
+  }
+  .leg:last-child{ padding-bottom:0; }
+  .leg::before{
+    content:""; position:absolute; left:2px; top:4px; width:16px; height:16px;
+    border-radius:50%; background:var(--bg-deep); border:2px solid var(--amber);
+  }
+  .leg-time{ color:var(--amber); font-size:0.88rem; margin-bottom:6px; }
+  .leg-elev{ color:var(--ink-dim); font-size:0.82rem; margin-left:10px; }
+  .leg-title{ font-size:1.35rem; margin-bottom:6px; }
+  .leg-desc{ color:var(--ink-dim); max-width:58ch; font-size:0.98rem; }
+
+  /* ---------- Speakers ---------- */
+  .speaker-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); margin-top:56px; border:1px solid var(--line);
+  }
+  .speaker{
+    background:var(--bg-deep); padding:32px 28px;
+  }
+  .avatar{
+    width:52px; height:52px; border-radius:50%;
+    background:var(--bg-panel); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; color:var(--ice); font-size:1.1rem;
+    margin-bottom:20px;
+  }
+  .speaker-name{ font-size:1.15rem; margin-bottom:2px; }
+  .speaker-role{ color:var(--amber); font-size:0.85rem; margin-bottom:14px; }
+  .speaker-topic{ color:var(--ink-dim); font-size:0.92rem; }
+  @media (max-width:760px){ .speaker-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Venue ---------- */
+  .venue-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px; margin-top:56px; align-items:center;
+  }
+  .venue-card{
+    border:1px solid var(--line); padding:36px; background:var(--bg-panel);
+  }
+  .venue-card .fig{ border-color:var(--line); }
+  @media (max-width:760px){ .venue-grid{ grid-template-columns:1fr; gap:36px; } }
+
+  /* ---------- Register / footer CTA ---------- */
+  .register{
+    text-align:left;
+    padding:96px 0;
+  }
+  .register-inner{ max-width:620px; }
+  .register h2{ font-size:clamp(2.2rem,5vw,3.2rem); }
+  .register p{ color:var(--ink-dim); margin-top:18px; font-size:1.05rem; }
+  .register-form{
+    margin-top:34px; display:flex; gap:12px; flex-wrap:wrap;
+  }
+  .register-form input{
+    flex:1; min-width:220px;
+    background:transparent; border:1px solid var(--line); color:var(--ink);
+    padding:14px 16px; font-family:'Inter', sans-serif; font-size:0.98rem;
+    border-radius:2px;
+  }
+  .register-form input:focus{ outline:2px solid var(--ice); outline-offset:2px; }
+  .register-form button{
+    background:var(--amber); color:var(--bg-deep); border:none;
+    padding:14px 26px; font-weight:600; font-size:0.98rem; border-radius:2px;
+    cursor:pointer;
+  }
+  .register-note{ margin-top:14px; font-size:0.85rem; color:var(--ink-dim); }
+
+  footer{ padding:48px 0; }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    color:var(--ink-dim); font-size:0.88rem;
+  }
+  .footer-links{ display:flex; gap:22px; }
+  .footer-links a{ text-decoration:none; color:var(--ink-dim); }
+  .footer-links a:hover{ color:var(--ink); }
+
+  :focus-visible{ outline:2px solid var(--ice); outline-offset:3px; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .btn-primary:hover{ transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="nav-mark">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M2 19L9 6l4 7 3-4 6 10H2z" stroke="#E3A857" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      AI Summit
+    </div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#venue">Venue</a>
+    </nav>
+    <a class="nav-cta" href="#register">Register</a>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="contours" viewBox="0 0 1120 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-20 470 Q 200 380 420 430 T 900 400 T 1160 440" stroke="#2C4356" stroke-width="1" fill="none"/>
+    <path d="M-20 420 Q 220 320 440 370 T 880 340 T 1160 380" stroke="#2C4356" stroke-width="1" fill="none"/>
+    <path d="M-20 370 Q 240 260 460 310 T 860 280 T 1160 320" stroke="#2C4356" stroke-width="1" fill="none"/>
+    <path d="M-20 320 Q 260 200 480 250 T 840 220 T 1160 260" stroke="#2C4356" stroke-width="1" fill="none"/>
+    <path d="M-20 270 Q 280 140 500 190 T 820 160 T 1160 200" stroke="#2C4356" stroke-width="1" fill="none"/>
+    <path d="M-20 220 Q 300 80 520 130 T 800 100 T 1160 140" stroke="#3A5570" stroke-width="1" fill="none"/>
+    <path d="M-20 170 Q 320 20 540 70 T 780 40 T 1160 80" stroke="#3A5570" stroke-width="1" fill="none"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="coords">
+      <span class="mono">39.7392° N, 104.9903° W</span>
+      <span class="mono">ELEV 5,280 FT</span>
+      <span class="mono">[DATE PLACEHOLDER]</span>
+    </div>
+    <h1 class="title">AI Summit</h1>
+    <p class="hero-sub">A one-day gathering for people building with AI — talks, workshops, and conversations with practitioners, researchers, and students. Come for the ideas, stay for the people working on the same problems.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#register">Reserve your seat</a>
+      <span class="hero-note">[Venue Name], [City, State] · Free for students</span>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-inner">
+    <div class="stat">
+      <div class="stat-num mono">12+</div>
+      <div class="stat-label">Speakers &amp; practitioners</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num mono">6</div>
+      <div class="stat-label">Workshops &amp; sessions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num mono">300</div>
+      <div class="stat-label">Seats available</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow-line">About the summit</div>
+    <h2 class="section-title">One day, one track, no filler</h2>
+    <div class="about-grid">
+      <div>
+        <p>AI Summit brings together students, researchers, and engineers who are actually building things — not just talking about AI in the abstract. Expect working demos, honest post-mortems, and sessions you can act on the same week.</p>
+        <p>Every talk is chosen for what attendees can take away, not for who's giving it. The day closes with an open networking hour, no assigned seating.</p>
+      </div>
+      <div class="about-figures">
+        <div class="fig"><span class="fig-label">Format</span><span class="fig-val">Single track, no overlapping sessions</span></div>
+        <div class="fig"><span class="fig-label">Audience</span><span class="fig-val">Students, builders, researchers</span></div>
+        <div class="fig"><span class="fig-label">Cost</span><span class="fig-val">Free with student ID</span></div>
+        <div class="fig"><span class="fig-label">Recording</span><span class="fig-val">Talks published after the event</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <div class="eyebrow-line">Schedule</div>
+    <h2 class="section-title">The day, start to finish</h2>
+    <div class="ascent">
+      <div class="leg">
+        <div class="leg-time mono">9:00 AM <span class="leg-elev">BASECAMP</span></div>
+        <div class="leg-title">Check-in &amp; coffee</div>
+        <div class="leg-desc">Badge pickup, coffee, and a chance to find your seat before the first talk.</div>
+      </div>
+      <div class="leg">
+        <div class="leg-time mono">9:30 AM <span class="leg-elev">TRAILHEAD</span></div>
+        <div class="leg-title">Opening remarks</div>
+        <div class="leg-desc">Why this summit exists and what the day is meant to leave you with.</div>
+      </div>
+      <div class="leg">
+        <div class="leg-time mono">10:00 AM <span class="leg-elev">MIDSLOPE</span></div>
+        <div class="leg-title">Keynote &amp; talk block</div>
+        <div class="leg-desc">Back-to-back talks from practitioners on what's actually working right now.</div>
+      </div>
+      <div class="leg">
+        <div class="leg-time mono">12:30 PM <span class="leg-elev">CAMP TWO</span></div>
+        <div class="leg-title">Lunch &amp; workshops</div>
+        <div class="leg-desc">Hands-on sessions in smaller groups — bring a laptop.</div>
+      </div>
+      <div class="leg">
+        <div class="leg-time mono">3:00 PM <span class="leg-elev">SUMMIT</span></div>
+        <div class="leg-title">Closing panel</div>
+        <div class="leg-desc">Speakers take open questions from the room, unscripted.</div>
+      </div>
+      <div class="leg">
+        <div class="leg-time mono">4:30 PM <span class="leg-elev">DESCENT</span></div>
+        <div class="leg-title">Open networking</div>
+        <div class="leg-desc">No agenda — drinks, snacks, and time to talk to whoever you want to.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="speakers">
+  <div class="wrap">
+    <div class="eyebrow-line">Speakers</div>
+    <h2 class="section-title">Who's talking</h2>
+    <div class="speaker-grid">
+      <div class="speaker">
+        <div class="avatar">A</div>
+        <div class="speaker-name">[Speaker Name]</div>
+        <div class="speaker-role">[Title, Company]</div>
+        <div class="speaker-topic">Talk: [Session title]</div>
+      </div>
+      <div class="speaker">
+        <div class="avatar">B</div>
+        <div class="speaker-name">[Speaker Name]</div>
+        <div class="speaker-role">[Title, Company]</div>
+        <div class="speaker-topic">Talk: [Session title]</div>
+      </div>
+      <div class="speaker">
+        <div class="avatar">C</div>
+        <div class="speaker-name">[Speaker Name]</div>
+        <div class="speaker-role">[Title, Company]</div>
+        <div class="speaker-topic">Talk: [Session title]</div>
+      </div>
+      <div class="speaker">
+        <div class="avatar">D</div>
+        <div class="speaker-name">[Speaker Name]</div>
+        <div class="speaker-role">[Title, Company]</div>
+        <div class="speaker-topic">Workshop: [Session title]</div>
+      </div>
+      <div class="speaker">
+        <div class="avatar">E</div>
+        <div class="speaker-name">[Speaker Name]</div>
+        <div class="speaker-role">[Title, Company]</div>
+        <div class="speaker-topic">Talk: [Session title]</div>
+      </div>
+      <div class="speaker">
+        <div class="avatar">F</div>
+        <div class="speaker-name">[Speaker Name]</div>
+        <div class="speaker-role">[Title, Company]</div>
+        <div class="speaker-topic">Panelist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="venue">
+  <div class="wrap">
+    <div class="eyebrow-line">Venue</div>
+    <h2 class="section-title">Where to be</h2>
+    <div class="venue-grid">
+      <div>
+        <p style="color:var(--ink-dim); max-width:50ch;">[Venue Name] sits close to downtown, with parking on-site and easy access by public transit. Doors open at 8:30 AM for early check-in.</p>
+      </div>
+      <div class="venue-card">
+        <div class="fig"><span class="fig-label">Address</span><span class="fig-val">[Street Address, City, State ZIP]</span></div>
+        <div class="fig"><span class="fig-label">Parking</span><span class="fig-val">On-site, free for attendees</span></div>
+        <div class="fig"><span class="fig-label">Transit</span><span class="fig-val">[Nearest station / line]</span></div>
+        <div class="fig"><span class="fig-label">Doors open</span><span class="fig-val">8:30 AM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="register" id="register" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="register-inner">
+      <div class="eyebrow-line">Register</div>
+      <h2>Save your seat</h2>
+      <p>Seats are limited and go to registered attendees first. Registration takes under a minute — you'll get a confirmation email with your ticket.</p>
+      <form class="register-form" onsubmit="event.preventDefault(); alert('Connect this form to your registration backend.');">
+        <input type="email" placeholder="you@school.edu" required aria-label="Email address">
+        <button type="submit">Get my ticket</button>
+      </form>
+      <div class="register-note">No spam — just event updates and a reminder the week before.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>AI Summit · [City, State]</div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="mailto:hello@example.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
