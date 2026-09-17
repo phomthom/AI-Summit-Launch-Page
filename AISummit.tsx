@@ -1,11 +1,6 @@
 import React, { FormEvent } from "react";
 import "./AISummit.css";
 
-// Drop this into frontend/src/pages/AISummit.tsx and add a route to it
-// (e.g. in App.tsx: <Route path="/summit" element={<AISummit />} />).
-// Also add the Google Fonts <link> tags from AISummit.css's comment
-// block to public/index.html, or switch to a local @font-face.
-
 interface ScheduleLeg {
   time: string;
   elevation: string;
